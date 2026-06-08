@@ -6,7 +6,7 @@ import org.valkyrienskies.quartermaster.QuartermasterMod
 /**
  * The fabric-side initializer for the mod. Used for fabric-platform-specific code.
  */
-class quartermasterModFabric : ModInitializer {
+class QuartermasterModFabric : ModInitializer {
     override fun onInitialize() {
         // Put anything initialized on fabric-side here, such as platform-specific registries.
         QuartermasterMod.init()

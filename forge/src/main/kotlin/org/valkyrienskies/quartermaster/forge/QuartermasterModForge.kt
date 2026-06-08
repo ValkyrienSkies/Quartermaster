@@ -1,6 +1,5 @@
 package org.valkyrienskies.quartermaster.forge
 
-import dev.architectury.platform.forge.EventBuses
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
@@ -13,24 +12,13 @@ import net.minecraftforge.registries.ForgeRegistries
 import net.minecraftforge.registries.RegistryObject
 import org.valkyrienskies.quartermaster.QuartermasterMod
 import org.valkyrienskies.quartermaster.forge.client.QuartermasterModForgeClient
+import thedarkcolour.kotlinforforge.forge.MOD_BUS
 
 @Mod(QuartermasterMod.MOD_ID)
 class QuartermasterModForge {
 
-    //Deferred Registries
-    private val BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, VSTemplateMod.MOD_ID)
-    private val ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, VSTemplateMod.MOD_ID)
-    private val ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, VSTemplateMod.MOD_ID)
-    private val BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, VSTemplateMod.MOD_ID)
-
-    // Put RegistryObjects here:
-
-    // end of RegistryObjects
-
     init {
-        val modEventBus = FMLJavaModLoadingContext.get().modEventBus
-        // Submit our event bus to let Architectury API register our content on the right time.
-        EventBuses.registerModEventBus(QuartermasterMod.MOD_ID, modEventBus)
+        val modEventBus = MOD_BUS
 
         modEventBus.addListener(::init)
         if (FMLEnvironment.dist.isClient) {
@@ -41,12 +29,6 @@ class QuartermasterModForge {
         QuartermasterMod.init();
     }
 
-    // Helper function, taken from VS2.
-    private fun registerBlockAndItem(registryName: String, blockSupplier: () -> Block): RegistryObject<Block> {
-        val blockRegistry = BLOCKS.register(registryName, blockSupplier)
-        ITEMS.register(registryName) { BlockItem(blockRegistry.get(), Item.Properties()) }
-        return blockRegistry
-    }
 
     companion object {
         @JvmStatic
